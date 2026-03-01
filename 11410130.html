@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<title>質數判斷小工具</title>
+<style>
+    body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        width: 380px;
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    input {
+        width: 85%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    button {
+        margin: 5px;
+        padding: 8px 12px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .primary { background: #4CAF50; color: white; }
+    .info { background: #2196F3; color: white; }
+    .warning { background: #ff9800; color: white; }
+    .danger { background: #f44336; color: white; }
+    .clear { background: #9E9E9E; color: white; }
+
+    button:hover {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+
+    #result {
+        margin-top: 15px;
+        padding: 10px;
+        min-height: 40px;
+        background: #f2f2f2;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #333;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>質數判斷小工具</h2>
+
+    <input type="text" id="numberInput" placeholder="請輸入一個或兩個數字 (空格分隔)">
+
+    <br>
+
+    <button class="primary" onclick="checkPrime()">判斷質數</button>
+    <button class="info" onclick="factorize()">因數分解</button>
+    <button class="warning" onclick="findGCD()">最大公因數</button>
+    <button class="danger" onclick="findLCM()">最小公倍數</button>
+    <button class="clear" onclick="clearAll()">清除</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function getNumbers() {
+    let input = document.getElementById("numberInput").value.trim();
+    return input.split(" ").map(Number).filter(n => !isNaN(n));
+}
+
+function checkPrime() {
+    let nums = getNumbers();
+    if (nums.length !== 1) {
+        showResult("請只輸入一個數字判斷質數");
+        return;
+    }
+    let n = nums[0];
+    if (n <= 1) {
+        showResult(n + " 不是質數");
+        return;
+    }
+    for (let i = 2; i <= Math.sqrt(n); i++) {
+        if (n % i === 0) {
+            showResult(n + " 不是質數");
+            return;
+        }
+    }
+    showResult(n + " 是質數");
+}
+
+function factorize() {
+    let nums = getNumbers();
+    if (nums.length !== 1) {
+        showResult("請只輸入一個數字進行因數分解");
+        return;
+    }
+    let n = nums[0];
+    let factors = [];
+    for (let i = 1; i <= n; i++) {
+        if (n % i === 0) {
+            factors.push(i);
+        }
+    }
+    showResult("因數為: " + factors.join(", "));
+}
+
+function gcd(a, b) {
+    while (b !== 0) {
+        let temp = b;
+        b = a % b;
+        a = temp;
+    }
+    return a;
+}
+
+function findGCD() {
+    let nums = getNumbers();
+    if (nums.length !== 2) {
+        showResult("請輸入兩個數字計算最大公因數");
+        return;
+    }
+    showResult("最大公因數: " + gcd(nums[0], nums[1]));
+}
+
+function findLCM() {
+    let nums = getNumbers();
+    if (nums.length !== 2) {
+        showResult("請輸入兩個數字計算最小公倍數");
+        return;
+    }
+    let result = (nums[0] * nums[1]) / gcd(nums[0], nums[1]);
+    showResult("最小公倍數: " + result);
+}
+
+function clearAll() {
+    document.getElementById("numberInput").value = "";
+    document.getElementById("result").innerHTML = "";
+}
+
+function showResult(message) {
+    document.getElementById("result").innerHTML = message;
+}
+</script>
+
+</body>
+</html>
